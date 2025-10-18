@@ -37,7 +37,7 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
         txtHariUlangTahunBerikutnya = new javax.swing.JTextField();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        txtAreaPeristiwa = new javax.swing.JTextArea();
+        txtAreaPristiwa = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -152,11 +152,15 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
                 .addContainerGap(18, Short.MAX_VALUE))
         );
 
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
+        jPanel2.setBackground(new java.awt.Color(172, 195, 166));
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createTitledBorder(null, "", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(245, 214, 186)), "Peristiwa Penting pada Tanggal Ulang Tahunmu", javax.swing.border.TitledBorder.RIGHT, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Segoe UI", 1, 18), new java.awt.Color(44, 44, 84))); // NOI18N
+        jPanel2.setForeground(new java.awt.Color(140, 169, 191));
 
-        txtAreaPeristiwa.setColumns(20);
-        txtAreaPeristiwa.setRows(20);
-        jScrollPane1.setViewportView(txtAreaPeristiwa);
+        txtAreaPristiwa.setBackground(new java.awt.Color(204, 204, 204));
+        txtAreaPristiwa.setColumns(20);
+        txtAreaPristiwa.setForeground(new java.awt.Color(44, 44, 84));
+        txtAreaPristiwa.setRows(20);
+        jScrollPane1.setViewportView(txtAreaPristiwa);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -171,7 +175,7 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 225, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 318, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -192,7 +196,7 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(29, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -233,14 +237,14 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
         // Mendapatkan peristiwa penting secara asinkron    
         peristiwaThread = new Thread(() -> {
             try {
-                txtAreaPeristiwa.setText("Tunggu, sedang mengambil data...\n");
-                helper.getPeristiwaBarisPerBaris(ulangTahunBerikutnya, txtAreaPeristiwa, () -> stopFetching);
+                txtAreaPristiwa.setText("Tunggu, sedang mengambil data...\n");
+                helper.getPeristiwaBarisPerBaris(ulangTahunBerikutnya, txtAreaPristiwa, () -> stopFetching);
                 if (!stopFetching) {
-                    javax.swing.SwingUtilities.invokeLater(() -> txtAreaPeristiwa.append("Selesai mengambil data peristiwa"));
+                    javax.swing.SwingUtilities.invokeLater(() -> txtAreaPristiwa.append("Selesai mengambil data peristiwa"));
                 }
             } catch (Exception e) {
                 if (Thread.currentThread().isInterrupted()) {
-                    javax.swing.SwingUtilities.invokeLater(() -> txtAreaPeristiwa.setText("Pengambilan data dibatalkan.\n"));
+                    javax.swing.SwingUtilities.invokeLater(() -> txtAreaPristiwa.setText("Pengambilan data dibatalkan.\n"));
                 }
             }
         });
@@ -265,7 +269,7 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
         peristiwaThread.interrupt();
         }
         
-        txtAreaPeristiwa.setText("");
+        txtAreaPristiwa.setText("");
     }//GEN-LAST:event_dateChooserTanggalLahirPropertyChange
 
     /**
@@ -314,7 +318,7 @@ public class PenghitungUmurFrame extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea txtAreaPeristiwa;
+    private javax.swing.JTextArea txtAreaPristiwa;
     private javax.swing.JTextField txtHariUlangTahunBerikutnya;
     private javax.swing.JTextField txtUmur;
     // End of variables declaration//GEN-END:variables
